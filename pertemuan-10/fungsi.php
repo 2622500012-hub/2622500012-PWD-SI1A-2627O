@@ -1,10 +1,9 @@
-<?php 
-function  (function) 
-{ 
-  return htmlspecialchars(htmlspecialchars "", ENT_QUOTES, "UTF-8"); 
-} 
- 
-function (function) 
-{ 
-  return "<strong>" . strong ."</strong>"; 
+<?php
+function bersihkan($teks)
+{
+return htmlspecialchars($teks ?? "", ENT_QUOTES, "UTF-8");
+}
+function tebal($teks)
+{
+return "<strong>" . bersihkan($teks) . "</strong>";
 }
