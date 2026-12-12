@@ -416,3 +416,61 @@ section {
 } 
  
 .input-form { 
+/* ===== Tempel di BAGIAN PALING BAWAH style.css ===== */
+
+/* Kartu formulir */
+.form-card {
+  background: #fff;
+  border: 1px solid #d9dee5;
+  border-radius: 6px;
+  padding: 16px;
+  margin: 12px 0;
+}
+.form-card .form-group { margin-bottom: 12px; }
+.form-card label { font-size: 12px; font-weight: 600; display: block; }
+.form-card .input-form { width: 100%; box-sizing: border-box; }
+.form-card input[type="radio"] + label,
+.form-card input[type="checkbox"] + label { display: inline; margin-right: 8px; }
+
+/* Pembeda formulir tambah vs edit */
+.form-tambah { border-left: 4px solid #1f6feb; }
+.form-edit   { border-left: 4px solid #e8830c; background: #fffdf9; }
+.form-note   { font-size: 12px; color: #1f4e8c; margin: 8px 0 0; }
+
+/* Pesan galat */
+.form-feedback-error { color: #b42318; }
+
+/* Kartu data kontak */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+.contact-card {
+  background: #fff;
+  border: 1px solid #d9dee5;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.contact-card p { margin: 4px 0; }
+.card-id { border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }
+.card-pesan { border-top: 1px solid #e5e7eb; padding-top: 6px; margin-top: 8px; }
+
+.btn-edit {
+  display: inline-block;
+  background: #1f3a5f;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  text-decoration: none;
+}
+.btn-edit:hover { background: #2d5086; }
+
+/* Responsif */
+@media (max-width: 1200px) { .contact-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 900px)  { .contact-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px)  { .contact-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 420px)  { .contact-grid { grid-template-columns: 1fr; } }

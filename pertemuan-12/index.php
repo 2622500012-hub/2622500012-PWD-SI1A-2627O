@@ -137,7 +137,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $minat = implode(", ", $minatValid); 
  
     // Menyiapkan kueri INSERT. 
-    $sqlInsert = "INSERT INTO tbl_kontak_nim 
+    $sqlInsert = "INSERT INTO tbl_kontak_2622500012 
               (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) 
               VALUES (?, ?, ?, ?, ?, ?, ?, ?)"; 
  

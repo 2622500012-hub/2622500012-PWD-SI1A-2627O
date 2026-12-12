@@ -9,9 +9,13 @@ $hasil = mysqli_query($koneksi, $sql);
 if (!$hasil) { 
 die("Kueri SELECT gagal dijalankan.");
 } 
- $dataKontak = mysqli_fetch_all($hasil, MYSQLI_ASSOC);
-mysqli_free_result($hasil);
-
+ 
+// P11 
+$dataKontak = []; 
+while ($baris = mysqli_fetch_assoc($hasil)) { 
+  $dataKontak[] = $baris; 
+} 
+ 
 // P12: Mengambil dan memvalidasi data formulir. 
 $errors = []; 
 if ($_SERVER["REQUEST_METHOD"] === "POST") { 
@@ -133,7 +137,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $minat = implode(", ", $minatValid); 
  
     // Menyiapkan kueri INSERT. 
-    $sqlInsert = "INSERT INTO tbl_kontak_nim 
+    $sqlInsert = "INSERT INTO tbl_kontak_2622500012 
               (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) 
               VALUES (?, ?, ?, ?, ?, ?, ?, ?)"; 
  
@@ -236,80 +240,6 @@ switch ($programStudi) {
     $fokusProgramStudi = "Belum ditentukan"; 
 } 
  
-// P13: Menerima dan memvalidasi ID record melalui GET.
-// P13: Menerima dan memvalidasi ID record melalui GET.
-$pesanEdit = "";
-$dataEdit = null;
-
-if (isset($_GET["id"])) {
-
-    // Menerima ID dari URL.
-    $idInput = is_string($_GET["id"])
-        ? trim($_GET["id"])
-        : "";
-
-    // Memvalidasi ID sebagai bilangan bulat positif.
-    $idValid = filter_var(
-        $idInput,
-        FILTER_VALIDATE_INT,
-        ["options" => ["min_range" => 1]]
-    );
-
-    if ($idValid === false) {
-        $pesanEdit = "ID data tidak valid.";
-    } else {
-
-        // Mengambil data berdasarkan ID.
-        $sqlEdit = "SELECT * FROM tbl_kontak_2622500012 WHERE id = ?";
-        $stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
-
-        if (!$stmtEdit) {
-            $pesanEdit = "Kueri pengambilan data gagal disiapkan.";
-        } else {
-            mysqli_stmt_bind_param($stmtEdit, "i", $idValid);
-
-            if (mysqli_stmt_execute($stmtEdit)) {
-                $hasilEdit = mysqli_stmt_get_result($stmtEdit);
-                $dataEdit = mysqli_fetch_assoc($hasilEdit);
-
-                if ($dataEdit === null) {
-                    $pesanEdit = "Data tidak ditemukan.";
-                } else {
-                    $pesanEdit = "Data berhasil ditemukan.";
-                }
-
-                mysqli_free_result($hasilEdit);
-            } else {
-                $pesanEdit = "Kueri pengambilan data gagal dijalankan.";
-            }
-
-            mysqli_stmt_close($stmtEdit);
-        }
-    }
-}
-
-
-
-if (isset($_GET["id"])) {
-
-    // Menerima ID dari URL.
-    $idInput = is_string($_GET["id"])
-        ? trim($_GET["id"])
-        : "";
-
-    // Memvalidasi ID sebagai bilangan bulat positif.
-    $idValid = filter_var(
-        $idInput,
-        FILTER_VALIDATE_INT,
-        ["options" => ["min_range" => 1]]
-    );
-
-    if ($idValid === false) {
-        $pesanEdit = "ID data tidak valid.";
-    } else {
-        // Proses SELECT ditambahkan pada Bagian F.
-    }
-}
 // P9 
 $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"]; 
 ?> 
@@ -431,9 +361,6 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
  
     <section id="contact"> 
       <h2>Kontak</h2> 
-      <?php if (isset($_GET["id"])): ?>
-    <p><?= bersihkan($pesanEdit); ?></p>
-<?php endif; ?>
  
       <p> 
         Kunjungi 
@@ -454,15 +381,6 @@ saya</a>.
     </p> 
       <?php endif; ?> 
  
-      <?php
-      $recordDitemukan = ($dataEdit !== null);
-      $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
-
-      $minatForm = $recordDitemukan
-       ? array_map("trim", explode(", ", $dataEdit["minat"]))
-        : ($oldInput["minat"] ?? []);
-?>
-
       <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" 
 method="post" novalidate> 
         <p class="form-feedback" data-form-feedback aria-live="polite"></p> 
@@ -472,36 +390,36 @@ method="post" novalidate>
           <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama 
 lengkap" 
             minlength="3" maxlength="50" required 
-            value="<?= bersihkan($nilaiForm["nama"] ?? "") ?>"/> 
+            value="<?= htmlspecialchars($oldInput["nama"] ?? "", ENT_QUOTES, "UTF-8") ?>" /> 
         </div> 
  
         <div class="form-group"> 
           <label for="email">Email</label><br /> 
           <input class="input-form" type="email" id="email" name="email" placeholder="nama@email.com" 
 required 
-            value="<?= bersihkan($nilaiForm["email"] ?? "") ?>" /> 
+            value="<?= htmlspecialchars($oldInput["email"] ?? "", ENT_QUOTES, "UTF-8") ?>" /> 
         </div> 
  
         <div class="form-group"> 
           <label for="semester">Semester</label><br /> 
           <input class="input-form" type="number" id="semester" name="semester" min="1" max="14" 
 required 
-            value="<?= bersihkan($nilaiForm["semester"] ?? "") ?>" /> 
+            value="<?= htmlspecialchars($oldInput["semester"] ?? "", ENT_QUOTES, "UTF-8") ?>" /> 
         </div> 
  
         <div class="form-group"> 
           <label for="tanggal">Tanggal Kunjungan</label><br /> 
           <input class="input-form" type="date" id="tanggal" name="tanggal" required 
-            value="<?= bersihkan($nilaiForm["tanggal"] ?? "") ?>" /> 
+            value="<?= htmlspecialchars($oldInput["tanggal"] ?? "", ENT_QUOTES, "UTF-8") ?>" /> 
         </div> 
  
         <div class="form-group"> 
           <p>Jenis Pesan</p> 
           <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" required 
-           <?= ($nilaiForm["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?>/>
+            <?= ($oldInput["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?> /> 
           <label for="pertanyaan">Pertanyaan</label> 
           <input type="radio" id="saran" name="jenis_pesan" value="saran" 
-             <?= ($nilaiForm["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?> /> 
+            <?= ($oldInput["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?> /> 
           <label for="saran">Saran</label> 
         </div> 
  
@@ -542,14 +460,6 @@ Anda" required><?= htmlspecialchars($oldInput["pesan"] ?? "", ENT_QUOTES, "UTF-8
           <!-- Perulangan foreach untuk menampilkan data kontak. --> 
           <?php foreach ($dataKontak as $data): ?> 
             <section> 
-              <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>
-
-              <p>
-               <a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">
-                 Edit
-               </a>
-              </p>
-
               <!-- Data kontak ditampilkan di sini. --> 
               <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p> 
               <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p> 
