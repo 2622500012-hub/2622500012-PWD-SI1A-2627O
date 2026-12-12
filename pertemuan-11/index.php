@@ -1,7 +1,26 @@
 <?php 
-#kode setelah 
-session_start(); 
+require_once("fungsi.php"); 
+require_once("koneksi.php"); # P11 
  
+// P11: Mengambil data kontak dari basis data menggunakan operasi READ. 
+$sql = "SELECT * FROM tbl_kontak_2622500012"; 
+$hasil = mysqli_query($koneksi, $sql); 
+ 
+// P11: Memeriksa keberhasilan kueri SELECT. 
+if (!$hasil) { 
+  die("Kueri SELECT gagal dijalankan."); 
+} 
+ 
+// P11: Mengambil hasil kueri sebagai larik asosiatif. 
+$dataKontak = []; 
+while ($baris = mysqli_fetch_assoc($hasil)) { 
+  $dataKontak[] = $baris; 
+} 
+ 
+// P11: Pengujian sementara hasil pengambilan data. 
+/* echo "<pre>"; 
+var_dump($dataKontak); 
+echo "</pre>"; */ 
 require_once("fungsi.php"); #Penggunaan require_once() memastikan berkas tersebut tersedia dan tidak  dimuat berulang kali. 
  
 // P9: Memproses data formulir dan menyimpannya ke dalam session. 
@@ -39,8 +58,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
  
 // P6: PHP dasar dan pemrograman sisi peladen 
 // Bagian 1: Variabel dan konstanta 
-$nim = "0344300002"; 
-$namaMahasiswa = "Stella Si Atlet Sigma"; 
+$nim = "2622500012"; 
+$namaMahasiswa = "Stella Lindi Adeviani"; 
 $programStudi = "SI"; 
 $tahunAkademik = "2026/2027"; 
 $semester = 4; 
