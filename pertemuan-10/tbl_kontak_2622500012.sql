@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 30, 2026 at 11:20 AM
+-- Generation Time: Dec 12, 2026 at 11:15 AM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -40,6 +40,14 @@ CREATE TABLE `tbl_kontak_2622500012` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
+-- Dumping data for table `tbl_kontak_2622500012`
+--
+
+INSERT INTO `tbl_kontak_2622500012` (`id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`) VALUES
+(1, 'Stella Lindi Adeviani', '2622500012', 1, '2026-12-12', 'Si keren', 'tertarik dengan koding', 'SI', 'tetap semangat'),
+(2, 'rasifah', 'rasifah@gmail.com', 2, '2026-12-12', 'cool', 'ngoding', 'Ti', 'jaya');
+
+--
 -- Indexes for dumped tables
 --
 
@@ -57,7 +65,7 @@ ALTER TABLE `tbl_kontak_2622500012`
 -- AUTO_INCREMENT for table `tbl_kontak_2622500012`
 --
 ALTER TABLE `tbl_kontak_2622500012`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
