@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -75,12 +74,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $_POST["id"] ?? null,
         FILTER_VALIDATE_INT
     );
+
+    // P15: aksi yang diizinkan.
     if (!in_array($aksiForm, ["tambah", "update", "hapus"], true)) {
         $_SESSION["form_errors"] = ["Aksi formulir tidak valid."];
         header("Location: index.php#contact");
         exit;
     }
-        
+
+    // P15: proses DELETE.
     if ($aksiForm === "hapus") {
         $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
         $idHapus = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
@@ -89,8 +91,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION["form_errors"] = ["ID data tidak valid. Penghapusan tidak dapat dilakukan."];
             unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
         } else {
-            // Kueri DELETE
-        }
             $sqlDelete = "DELETE FROM tbl_kontak_2622500012 WHERE id = ?";
             $stmtDelete = mysqli_prepare($koneksi, $sqlDelete);
 
@@ -115,9 +115,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 mysqli_stmt_close($stmtDelete);
             }
+        }
+
         header("Location: index.php#contact");
         exit;
     }
+
     // Mengambil data formulir.
     $nama = is_string($_POST["nama"] ?? null)
         ? trim($_POST["nama"]) : "";
@@ -404,7 +407,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // P12 + P14: REDIRECT SETELAH POST
     // ========================================
 
-    if ($aksiForm === "update" && $idUpdate) {
+    if ($aksiForm === "update" && $idUpdate && !empty($_SESSION["form_errors"])) {
         header("Location: index.php?id=" . $idUpdate . "#contact");
     } else {
         header("Location: index.php#contact");
@@ -828,10 +831,17 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                         <p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p>
                         <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>
 
-                        <!-- P14: LINK EDIT -->
-                        <a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">
-                            Edit data ini
-                        </a>
+                        <!-- P15: TOMBOL EDIT DAN DELETE -->
+                        <div class="aksi-data">
+                            <a class="btn-edit" href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a>
+
+                            <form action="index.php" method="post"
+                                onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?');">
+                                <input type="hidden" name="aksi" value="hapus" />
+                                <input type="hidden" name="id" value="<?= bersihkan($data["id"]); ?>" />
+                                <button class="btn-delete" type="submit">Delete</button>
+                            </form>
+                        </div>
                     </section>
                 <?php endforeach; ?>
 
