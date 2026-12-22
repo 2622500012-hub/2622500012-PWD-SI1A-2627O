@@ -75,7 +75,26 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $_POST["id"] ?? null,
         FILTER_VALIDATE_INT
     );
+    if (!in_array($aksiForm, ["tambah", "update", "hapus"], true)) {
+        $_SESSION["form_errors"] = ["Aksi formulir tidak valid."];
+        header("Location: index.php#contact");
+        exit;
+    }
+        
+    if ($aksiForm === "hapus") {
+        $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
+        $idHapus = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
 
+        if ($idHapus === false) {
+            $_SESSION["form_errors"] = ["ID data tidak valid. Penghapusan tidak dapat dilakukan."];
+            unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
+        } else {
+            // Proses DELETE ditambahkan pada bagian E.
+        }
+
+        header("Location: index.php#contact");
+        exit;
+    }
     // Mengambil data formulir.
     $nama = is_string($_POST["nama"] ?? null)
         ? trim($_POST["nama"]) : "";
