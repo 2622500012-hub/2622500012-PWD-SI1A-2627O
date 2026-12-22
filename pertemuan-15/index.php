@@ -89,7 +89,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION["form_errors"] = ["ID data tidak valid. Penghapusan tidak dapat dilakukan."];
             unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
         } else {
-        
+            // Kueri DELETE
         }
             $sqlDelete = "DELETE FROM tbl_kontak_2622500012 WHERE id = ?";
             $stmtDelete = mysqli_prepare($koneksi, $sqlDelete);
